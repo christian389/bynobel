@@ -164,16 +164,11 @@
       "description": "{{ og_description }}",
       "author": [
         {
-          "@type": "Organization",
-          "url": "https://www.someoneyouknow.online",
-          "name": "Someoneyouknow",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Wilhelminaplein 25",
-            "addressLocality": "Eindhoven",
-            "addressRegion": "NB",
-            "postalCode": "5611 HG",
-            "addressCountry": "NL"
+          "author": {
+  "@type": "Organization",
+  "url": {{ shop.url | json }},
+  "name": {{ shop.name | json }}
+}
           }
         }
       ]
