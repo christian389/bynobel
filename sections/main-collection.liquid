@@ -166,13 +166,15 @@
         {%- when 'spacer' -%}
           <div class="module-spacer" style="margin-bottom:{{ block.settings.height }}px;" {{ block.shopify_attributes }}></div>
         {%- when 'title'-%}
-          <header {% if block.settings.text_alignment == 'center' %}class="text-center"{% endif %} {{ block.shopify_attributes }}>
-            {% if block.settings.title != blank %}
-              <{{ block.settings.title_size }}>{{ block.settings.title }}</{{ block.settings.title_size }}>
-            {% else %}
-              <{{ block.settings.title_size }}>{{ collection.title }}</{{ block.settings.title_size }}>
-            {% endif %}
-          </header>
+         <header {% if block.settings.text_alignment == 'center' %}class="text-center"{% endif %} {{ block.shopify_attributes }}>
+  <h1 class="{{ block.settings.title_size }}">
+    {% if block.settings.title != blank %}
+      {{ block.settings.title }}
+    {% else %}
+      {{ collection.title }}
+    {% endif %}
+  </h1>
+</header>
           {%- if section.settings.show_collection_image and collection.image and header_wrapper == false and description_block == nil -%}
             {{ collection_image | replace: 'class-x', 'desktop-hide' }}
           {%- endif -%}
