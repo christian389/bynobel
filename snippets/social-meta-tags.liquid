@@ -65,28 +65,43 @@
 <script type="application/ld+json">
   [
     {%- if request.page_type == 'product' -%}
-      {
-        "@context": "http://schema.org",
-        "@type": "Product",
-        "name": "{{ product.title }}",
-        "url": "{{ shop.url }}{{ product.url }}",
-        {%- if product.vendor != "" and product.vendor != "vendor-unknown" -%}"brand": { "@type": "Brand", "name": "{{ product.vendor }}" },{%- endif -%}
-        {%- if product.description != "" or product.descripton != blank or product.descripton != null -%}"description": {{ product.description | strip_html | json }},{%- endif -%}
-        {%- if product.featured_image -%}"image": "{{ product.featured_image | image_url: width: 600, height: 500 }}",{%- endif -%}
-        {%- if current_variant.barcode != "" -%}"gtin8": "{{ current_variant.barcode }}",{%- endif -%}
-        {%- if current_variant.sku != "" -%}"sku": "{{ current_variant.sku }}",{%- endif -%}
-        "offers": {
-          "@type": "Offer",
-          "price": "{{ current_variant.price | divided_by: 100.00 }}",
-          "url": "{{ shop.url }}{{ product.url }}",
-          {%- assign date = 'now' | date: "%s" | plus : 31556926 %}
-          "priceValidUntil": "{{ date | date: '%Y-%m-%d' }}",
-          "priceCurrency": "{{ cart.currency.iso_code }}"{%- if current_variant.inventory_quantity > 0 and current_variant.available -%},
-            "availability": "https://schema.org/InStock",
-            "inventoryLevel": "{{ current_variant.inventory_quantity }}"
-          {%- endif -%}
-        }
-      },
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ shop.url | append: product.url | json }}
+
+    {%- if product.vendor != blank and product.vendor != "vendor-unknown" -%}
+      ,"brand": {
+        "@type": "Brand",
+        "name": {{ product.vendor | json }}
+      }
+    {%- endif -%}
+
+    {%- if product.description != blank -%}
+      ,"description": {{ product.description | strip_html | json }}
+    {%- endif -%}
+
+    {%- if product.featured_image -%}
+      ,"image": {{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}
+    {%- endif -%}
+
+    {%- if current_variant.sku != blank -%}
+      ,"sku": {{ current_variant.sku | json }}
+    {%- endif -%}
+
+    {%- unless product.tags contains 'pris-paa-forespoergsel' -%}
+      ,"offers": {
+        "@type": "Offer",
+        "price": {{ current_variant.price | divided_by: 100.0 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | default: shop.currency | json }},
+        "url": {{ shop.url | append: product.url | json }},
+        "availability": "{% if current_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+      }
+    {%- endunless -%}
+  },
+  
     {%- elsif request.page_type == 'article' -%}
       {
           "@context": "http://schema.org",
