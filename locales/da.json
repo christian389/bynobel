@@ -63,7 +63,7 @@
         "posted_successfully_not_moderated": "Tak for din kommentar! Opdater siden for at se din kommentar.",
         "required": "Påkrævet",
         "seen_number_of_comments_html": "<span class=\"strong\">{{ number1 }}</span> ud af <span class=\"strong\">{{ number2 }}</span> kommentarer",
-        "send": "Sende",
+        "send": "Send",
         "posted_on": "på",
         "subtitle": "Hvad synes du om dette blogindlæg?",
         "title": "Kommentarer"
@@ -299,7 +299,7 @@
       "new_password": "Ny adgangskode",
       "repeat_new_password": "Gentag ny adgangskode",
       "repeated_password": "Gentaget adgangskode",
-      "submit": "Sende",
+      "submit": "Send",
       "title": "Nulstil din adgangskode"
     }
   },
@@ -469,7 +469,7 @@
       "phone": "Telefonnummer",
       "posted_successfully": "Tak fordi du sendte os en besked!",
       "required": "Påkrævet",
-      "send": "Sende",
+      "send": "Indsend",
       "subject": "Emne",
       "title": "Send os en besked!",
       "email_disclaimer": "Email"
