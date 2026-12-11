@@ -212,7 +212,7 @@
       "last_name": "Efternavn",
       "phone": "Telefonnummer",
       "province": "stat/provins",
-      "search_country": "Søge",
+      "search_country": "Søg",
       "set_default": "Indstil som standardadresse",
       "title": "Mine adresser",
       "zip": "postnummer"
@@ -452,9 +452,9 @@
     "search_form": {
       "placeholder": "Hvad leder du efter?",
       "search_again": "Søg igen",
-      "submit": "Søgen"
+      "submit": "Søg"
     },
-    "title": "Søge",
+    "title": "Søg",
     "view_all_results": "Se alle resultater",
     "seen_number_of_results_html": "Du har set <span class=\"strong\">{{ number1 }}</span> ud af <span class=\"strong\">{{ number2 }}</span> resultater",
     "show_more_results": "Vis flere resultater",
