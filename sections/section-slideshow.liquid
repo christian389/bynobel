@@ -157,19 +157,39 @@
         {%- endif -%}
       </figure>
       <div class="text-{{ block.settings.text_position | split: ' ' | last }}" style="{% if block.settings.layout == 'background' %}--width: {{ block.settings.max_width }}px{% endif %}">
-      {%- if block.settings.subtitle != blank -%}<{{ block.settings.subtitle_size }} class="{% if block.settings.enable_custom_subtext_styling %} text-palette-{{ block.settings.subtitle_color_palette }} fw-{{ block.settings.subtitle_weight }} {% endif %}ff-{{ block.settings.subtitle_font }}{% if block.settings.title != blank%} {% if block.settings.subtitle_margin == 'small' %}margin-0{% elsif block.settings.subtitle_margin == 'large' %}margin-content{% endif %}{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.subtitle }}</{{ block.settings.subtitle_size }}>{%- endif -%}
-      {%- if block.settings.title != blank -%}<{{ block.settings.title_size }} class="{% if block.settings.enable_custom_text_styling %} text-palette-{{ block.settings.title_color_palette }} fw-{{ block.settings.title_weight }} {% endif %}ff-{{ block.settings.title_font }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</{{ block.settings.title_size }}>{%- endif -%}
-        {%- if block.settings.text -%}{{ block.settings.text }}{%- endif -%}
-        {%- if block.settings.link_text != empty or block.settings.second_link_text != empty -%}
-          <p class="link-btn" style="--dist_ba: 20px">
-            {%- if block.settings.first_link_text != empty and block.settings.first_link_url != blank -%}
-              <a href="{{ block.settings.first_link_url }}" class="button-palette-{{ block.settings.first_button_color_palette }}{% if block.settings.first_show_link %} inline{% elsif block.settings.first_button_styling == 'inv' %} inv{% endif %}">{{ block.settings.first_link_text }}{% if block.settings.first_show_link %}&nbsp;<i aria-hidden="true" class="icon-arrow-right"></i>{% endif %}</a>
-            {% endif %}
-            {%- if block.settings.second_link_text != empty and block.settings.second_link_url != blank -%}
-              <a href="{{ block.settings.second_link_url }}" class="button-palette-{{ block.settings.second_button_color_palette }}{% if block.settings.second_show_link %} inline{% elsif block.settings.second_button_styling == 'inv' %} inv{% endif %}">{{ block.settings.second_link_text }}{% if block.settings.second_show_link %}&nbsp;<i aria-hidden="true" class="icon-arrow-right"></i>{% endif %}</a>
-            {%- endif -%}
-          </p>
-        {%- endif -%}
+  {%- if block.settings.subtitle != blank -%}
+    <{{ block.settings.subtitle_size }} class="{% if block.settings.enable_custom_subtext_styling %} text-palette-{{ block.settings.subtitle_color_palette }} fw-{{ block.settings.subtitle_weight }} {% endif %}ff-{{ block.settings.subtitle_font }}{% if block.settings.title != blank %} {% if block.settings.subtitle_margin == 'small' %}margin-0{% elsif block.settings.subtitle_margin == 'large' %}margin-content{% endif %}{% endif %}" {{ block.shopify_attributes }}>
+      {{ block.settings.subtitle }}
+    </{{ block.settings.subtitle_size }}>
+  {%- endif -%}
+
+  {%- liquid
+    assign heading_tag = block.settings.title_size
+    if request.page_type == 'index' and section.id contains 'section_slideshow_D3CFdp' and block.id == 'slide_aKLVqG'
+      assign heading_tag = 'h1'
+    endif
+  -%}
+
+  {%- if block.settings.title != blank -%}
+    <{{ heading_tag }} class="{{ block.settings.title_size }}{% if block.settings.enable_custom_text_styling %} text-palette-{{ block.settings.title_color_palette }} fw-{{ block.settings.title_weight }}{% endif %} ff-{{ block.settings.title_font }}" {{ block.shopify_attributes }}>
+      {{ block.settings.title }}
+    </{{ heading_tag }}>
+  {%- endif -%}
+
+  {%- if block.settings.text -%}
+    {{ block.settings.text }}
+  {%- endif -%}
+
+  {%- if block.settings.link_text != empty or block.settings.second_link_text != empty -%}
+    <p class="link-btn" style="--dist_ba: 20px">
+      {%- if block.settings.first_link_text != empty and block.settings.first_link_url != blank -%}
+        <a href="{{ block.settings.first_link_url }}" class="button-palette-{{ block.settings.first_button_color_palette }}{% if block.settings.first_show_link %} inline{% elsif block.settings.first_button_styling == 'inv' %} inv{% endif %}">{{ block.settings.first_link_text }}{% if block.settings.first_show_link %}&nbsp;<i aria-hidden="true" class="icon-arrow-right"></i>{% endif %}</a>
+      {% endif %}
+      {%- if block.settings.second_link_text != empty and block.settings.second_link_url != blank -%}
+        <a href="{{ block.settings.second_link_url }}" class="button-palette-{{ block.settings.second_button_color_palette }}{% if block.settings.second_show_link %} inline{% elsif block.settings.second_button_styling == 'inv' %} inv{% endif %}">{{ block.settings.second_link_text }}{% if block.settings.second_show_link %}&nbsp;<i aria-hidden="true" class="icon-arrow-right"></i>{% endif %}</a>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
         {%- if settings.banners_clickable and block.settings.first_link_url != blank -%}
           <a class="link-overlay" href="{{ block.settings.first_link_url }}" aria-label="{{ block.settings.title | escape | default: block.settings.image.alt | default: "Image banner" }}"></a>
         {%- endif -%}
