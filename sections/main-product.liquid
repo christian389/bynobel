@@ -93,10 +93,10 @@
 
 {%- capture header -%}
     <header {{ title_block.shopify_attributes }} class="class-x margin-content">
-        <{{ title_block.settings.title_size }} class="{{ title_block.settings.mobile_title_size }}-mobile">
-          {{ product_title }}            
-        </{{ title_block.settings.title_size }}>
-    </header>
+  <h1 class="{{ title_block.settings.title_size }} {{ title_block.settings.mobile_title_size }}-mobile">
+    {{ product_title }}
+  </h1>
+</header>
 {%- endcapture -%}
 
 <article class="m6pr sticky-cols margin-content m6pr-{{ section.id }}{% if section.settings.width == 'wide' %} fullwidth{% endif %}{% if section.settings.images_layout_mobile == 'full_width' %} m6pr-mobile-wide{% endif %}{% if title_block.settings.layout_mobile == 'title-bottom' and section.settings.images_layout_mobile == 'full_width' %} product-space{% endif %}" data-template="{{ section.id }}" style="--img_padding:{{ section.settings.images_padding }}%;--img_vertical_position:{{ section.settings.images_vertical_position }}%;"
