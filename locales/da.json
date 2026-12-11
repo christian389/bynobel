@@ -102,7 +102,7 @@
       "product": "Produkt",
       "products": "Produkter",
       "qty": "Mængde",
-      "remove": "Fjerne",
+      "remove": "Fjern",
       "product_removed_html": "{{ product_title }} er blevet fjernet fra din indkøbskurv",
       "product_removed_undo": "Fortryd"
     },
