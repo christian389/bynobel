@@ -4,7 +4,7 @@
 {% assign ral_scope_safe = ral_scope | handleize %}
 
 <div class="ral-picker" data-ral-picker="{{ ral_scope_safe }}">
-    <input type="hidden" class="ral-color-property" name="properties[RAL Color]" value="">
+    <input type="hidden" class="ral-color-property" name="properties[RAL Color]" value="{% if bynobel_steel %}RAL 7016{% endif %}">
     <div class="ral-selected">
         Valgt RAL:
         <span class="ral-selected-preview"></span>
@@ -59,7 +59,7 @@
 
     <div class="ral-modal-header">
       <h3>Vælg RAL-farve</h3>
-      <button class="ral-modal-close">&times;</button>
+      <button {% if bynobel_steel %}type="button"{% endif %} class="ral-modal-close">&times;</button>
     </div>
 
     <div class="ral-modal-colors">

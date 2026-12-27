@@ -8,6 +8,11 @@
 
     assign bynobel_vogelzang_ids = '9758873551187,9758873715027,9758873944403,9758874042707,9758874141011,9758874272083,15686254428499,15686254494035,15686259802451,15686259835219,15686259867987,15686259900755,15686259933523,15686259966291,15686259999059,15686260031827,9756871295315,9756870967635,9756871098707,9756871459155,9758985552211,9758986830163,9758987387219,9758987813203,9758988239187,9758988534099,9758988665171,9758989648211,9758989680979,9759000330579,9759002132819' | split: ','
     assign bynobel_product_id = product.id | append: ''
+    assign bynobel_steel_ids = "9756857794899,9756857663827,9756857925971" | split: ","
+    assign bynobel_steel_finish = false
+    if bynobel_steel_ids contains bynobel_product_id and product.variants.size == 1
+        assign bynobel_steel_finish = true
+    endif
     assign bynobel_vogelzang_finish = false
     assign bynobel_espalier_finish = false
     if bynobel_product_id == '9756888498515' and product.options.size == 1 and product.options.first == 'Størrelser'
@@ -948,7 +953,7 @@ endif
                     </div>
                 {%- when 'price' -%}
                      {% capture bynobel_price_markup %}
-                    <p class="s1pr f8pr-price{% if bynobel_vogelzang_finish %} bynobel-pilot-price{% endif %}" style="--main_fz: {{ block.settings.font_size_price }}px; --main_fz_small: {{ block.settings.font_size_price }}px; font-size: {{ block.settings.font_size_price }}px;" {{ block.shopify_attributes }}>
+                    <p class="s1pr f8pr-price{% if bynobel_vogelzang_finish or bynobel_steel_finish %} bynobel-pilot-price{% endif %}" style="--main_fz: {{ block.settings.font_size_price }}px; --main_fz_small: {{ block.settings.font_size_price }}px; font-size: {{ block.settings.font_size_price }}px;" {{ block.shopify_attributes }}>
                         <span class="{% if block.settings.sale_label and current_variant.compare_at_price > current_variant.price %}s1bx overlay-error {% endif %}">{{ current_variant.price | money }}</span>
                         {%- if current_variant.compare_at_price > current_variant.price -%}
                             <span class="old">{{ current_variant.compare_at_price | money }}</span>
@@ -1022,6 +1027,7 @@ endif
                             </div>
                         {%- endif -%}
                          {% endcapture %}
+                         {% if bynobel_steel_finish %}{% render "bynobel-steel-ral", section: section, form_id: form_id, current_variant: current_variant %}{% endif %}
                          {% unless bynobel_vogelzang_finish %}{{ bynobel_buy_markup }}{% endunless %}
                       {%- liquid
                         assign finish_option_index = -1
@@ -1747,7 +1753,7 @@ endif
 </article>
 
 <style>
-    {% if bynobel_vogelzang_finish %}
+    {% if bynobel_vogelzang_finish or bynobel_steel_finish %}
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot { display:flex!important; flex-direction:column; gap:4px; padding:0!important; margin:4px 0 16px!important; list-style:none; }
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot > li { display:block!important; width:100%; margin:0!important; padding:0!important; }
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot > li > label { display:flex!important; justify-content:flex-start!important; align-items:center!important; gap:12px; border:0!important; background:transparent!important; color:inherit!important; padding:9px 0!important; margin:0!important; min-height:44px; min-width:0!important; width:100%; text-align:left; font-size:16px; font-weight:400; line-height:1.35; box-shadow:none!important; }

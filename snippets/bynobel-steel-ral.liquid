@@ -1,0 +1,66 @@
+{% assign steel_scope = section.id | handleize %}
+<div class="bynobel-steel-options" data-steel-mode="standard" id="steel-{{ steel_scope }}">
+  <fieldset class="bynobel-steel-choice">
+    <legend>{% if request.locale.iso_code == 'da' %}Vælg farve{% else %}Choose colour{% endif %}</legend>
+    <label><input type="radio" name="steel-color-{{ steel_scope }}" value="standard" checked><span>{% if request.locale.iso_code == 'da' %}Antracitgrå – RAL 7016{% else %}Anthracite grey – RAL 7016{% endif %}</span></label>
+    <label><input type="radio" name="steel-color-{{ steel_scope }}" value="custom"><span>{% if request.locale.iso_code == 'da' %}Lakeret i valgfri RAL-farve{% else %}Painted in your choice of RAL colour{% endif %}</span></label>
+  </fieldset>
+  <div class="ral-picker-wrap bynobel-pilot-ral-fields" data-section-template="{{ section.id }}" data-form-id="{{ form_id }}" data-ral-variant-ids="{{ current_variant.id }}">
+    {% render 'ral-color-picker', ral_scope: section.id, bynobel_pilot: true, bynobel_steel: true %}
+  </div>
+  <p class="bynobel-steel-note">{% if request.locale.iso_code == 'da' %}Alle RAL-farver er inkluderet i prisen.{% else %}All RAL colours are included in the price.{% endif %}</p>
+</div>
+<style>
+#steel-{{ steel_scope }} { margin:8px 0 18px; }
+#steel-{{ steel_scope }} .bynobel-steel-choice { border:0; margin:0; padding:0; min-width:0; }
+#steel-{{ steel_scope }} .bynobel-steel-choice legend { font-weight:600; padding:0; margin:0 0 4px; }
+#steel-{{ steel_scope }} .bynobel-steel-choice label { display:flex!important; align-items:center; gap:12px; min-height:44px; margin:0; padding:9px 0; cursor:pointer; font-size:16px; }
+#steel-{{ steel_scope }} .bynobel-steel-choice input { appearance:auto!important; opacity:1!important; position:static!important; display:inline-block!important; width:20px!important; height:20px!important; flex:0 0 20px; margin:0!important; accent-color:#222; }
+#steel-{{ steel_scope }} .bynobel-steel-choice label::before, #steel-{{ steel_scope }} .bynobel-steel-choice label::after { display:none!important; }
+#steel-{{ steel_scope }}[data-steel-mode="standard"] .ral-picker-wrap { display:none!important; }
+#steel-{{ steel_scope }}[data-steel-mode="custom"] .ral-picker-wrap { display:block!important; }
+#steel-{{ steel_scope }} .custom-ral-input { width:100%; border-radius:28px; }
+#steel-{{ steel_scope }} .bynobel-steel-note { font-size:14px; margin:8px 0 12px; }
+</style>
+<script>
+(function(){
+  var root=document.getElementById({{ steel_scope | prepend: 'steel-' | json }});
+  if(!root || root.dataset.steelReady) return;
+  root.dataset.steelReady='true';
+  var code=root.querySelector('.ral-color-property');
+  var input=root.querySelector('.custom-ral-input');
+  var selected=root.querySelector('.ral-selected-value');
+  var preview=root.querySelector('.ral-selected-preview');
+  var radioName={{ steel_scope | prepend: 'ral-color-choice-' | json }};
+  if(!code || !input || !selected || !preview) return;
+  function clearRadios(){
+    document.querySelectorAll('.ral-radio').forEach(function(r){if(r.name===radioName)r.checked=false;});
+  }
+  function applyMode(mode){
+    root.dataset.steelMode=mode;
+    clearRadios();
+    input.value='';
+    input.disabled=mode==='standard';
+    input.required=mode==='custom';
+    code.value=mode==='standard'?'RAL 7016':'';
+    selected.textContent=mode==='standard'?'RAL 7016':'—';
+    preview.style.backgroundColor=mode==='standard'?'#383e42':'transparent';
+  }
+  root.querySelectorAll('.bynobel-steel-choice input').forEach(function(r){
+    r.addEventListener('change',function(){if(r.checked)applyMode(r.value);});
+  });
+  document.addEventListener('change',function(e){
+    if(root.dataset.steelMode==='custom' && e.target.name===radioName && e.target.checked){
+      input.required=false;
+    }
+  });
+  input.addEventListener('input',function(){
+    if(root.dataset.steelMode==='custom'){
+      clearRadios();
+      input.required=true;
+      if(!input.value.trim()){selected.textContent='—';preview.style.backgroundColor='transparent';}
+    }
+  });
+  applyMode('standard');
+})();
+</script>
