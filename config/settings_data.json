@@ -183,7 +183,7 @@
       "sticky-add-to-cart": {
         "type": "sticky-add-to-cart",
         "settings": {
-          "enable": true,
+          "enable": false,
           "position": "bottom",
           "color_palette": "white",
           "button_color_palette": "buy_button",

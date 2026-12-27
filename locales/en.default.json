@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "bynobel_finish": {"heading":"Choose finish","natural":"Natural wood – unpainted","painted":"Painted in your choice of RAL colour","natural_hint":"Supplied unpainted in solid acacia wood as shown in the main image.","natural_hint_teak":"Supplied unpainted in solid teak wood.","surcharge":"Painting surcharge: {{ amount }}","ral_code":"Enter your preferred RAL colour code","ral_placeholder":"E.g. RAL 6005"},
+  "bynobel_finish": {"heading":"Choose finish","natural":"Natural wood – unpainted","painted":"Painted in your choice of RAL colour","natural_hint":"Supplied unpainted in solid acacia wood as shown in the main image.","natural_hint_teak":"Supplied unpainted in solid teak wood.","natural_hint_robinie":"Supplied unpainted in solid robinia wood.","surcharge":"Painting surcharge: {{ amount }}","ral_code":"Enter your preferred RAL colour code","ral_placeholder":"E.g. RAL 6005"},
   "404": {
     "404": "404",
     "img_default_alt": "404 page image",
