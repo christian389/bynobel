@@ -1721,8 +1721,8 @@ endif
         #quickshop .quickshop-show-mobile { display: block !important; }
     }
 
-    {% if product.id == 10621429940563 %}
-    /* ByNobel: 60 L desktop gallery size trial */
+    {% if section.settings.images_layout == 'thumbnail_grid' %}
+    /* ByNobel: responsive desktop product gallery height */
     @media screen and (min-width: 48em) {
       #shopify-section-{{ section.id }} .thumbnail-grid-container .product-main-image img#main-product-image {
         display: block;
