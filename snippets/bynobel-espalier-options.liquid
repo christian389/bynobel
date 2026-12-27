@@ -1,0 +1,45 @@
+{%- liquid
+  assign chosen_size = current_variant.option1 | split: ' ' | first
+  assign chosen_finish = current_variant.option1 | split: ' ' | last
+-%}
+<div class="bynobel-espalier-options">
+  <div role="group" aria-label="{{ 'bynobel_finish.size' | t | escape }}">
+    <p class="bynobel-espalier-heading">{{ 'bynobel_finish.size' | t }}</p>
+    <ul class="bynobel-espalier-sizes" role="list">
+      {%- for v in product.variants -%}
+        {%- assign finish = v.option1 | split: ' ' | last -%}
+        {%- if finish == chosen_finish -%}
+          {%- assign size = v.option1 | split: ' ' | first -%}
+          <li><a href="{{ product.url }}?variant={{ v.id }}" {% if size == chosen_size %}aria-current="true"{% endif %}>{{ size | replace: 'x', ' × ' | escape }} cm</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div role="group" aria-label="{{ 'bynobel_finish.heading' | t | escape }}">
+    <p class="bynobel-espalier-heading">{{ 'bynobel_finish.heading' | t }}</p>
+    <ul class="bynobel-espalier-finishes" role="list">
+      {%- for v in product.variants -%}
+        {%- assign size = v.option1 | split: ' ' | first -%}
+        {%- assign finish = v.option1 | split: ' ' | last -%}
+        {%- if size == chosen_size -%}
+          <li><a href="{{ product.url }}?variant={{ v.id }}" {% if finish == chosen_finish %}aria-current="true"{% endif %}><span class="bynobel-finish-dot" aria-hidden="true"></span>{% if finish == 'umalet' %}{{ 'bynobel_finish.natural' | t }}{% else %}{{ 'bynobel_finish.painted' | t }}{% endif %}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<style>
+.bynobel-espalier-options { margin: 0 0 16px; }
+.bynobel-espalier-heading { font-weight: 600; margin: 0 0 8px; }
+.bynobel-espalier-sizes, .bynobel-espalier-finishes { list-style: none!important; padding: 0!important; margin: 0 0 16px!important; display: flex; gap: 8px; }
+.bynobel-espalier-sizes { flex-wrap: wrap; }
+.bynobel-espalier-finishes { flex-direction: column; gap: 4px; }
+.bynobel-espalier-options li { margin: 0!important; padding: 0!important; }
+.bynobel-espalier-options a { color: inherit; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+.bynobel-espalier-sizes a { border: 1px solid #ddd; justify-content: center; padding: 8px 12px; }
+.bynobel-espalier-sizes a[aria-current="true"] { border-color: #9e915c; color: #222; font-weight: 600; }
+.bynobel-espalier-finishes a { gap: 12px; font-size: 16px; }
+.bynobel-espalier-finishes .bynobel-finish-dot { width: 20px; height: 20px; flex: 0 0 20px; border: 1.5px solid #777; border-radius: 50%; display: block; box-sizing: border-box; background: #fff; }
+.bynobel-espalier-finishes a[aria-current="true"] .bynobel-finish-dot { border: 6px solid #222; }
+.bynobel-espalier-options a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

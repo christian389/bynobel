@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "bynobel_finish": {"heading":"Vælg overfladebehandling","natural":"Naturtræ – umalet","painted":"Lakeret i valgfri RAL-farve","natural_hint":"Leveres umalet i massivt akacietræ som vist på hovedbilledet.","natural_hint_teak":"Leveres umalet i massivt teaktræ.","natural_hint_robinie":"Leveres umalet i massivt robinietræ.","surcharge":"Tillæg for lakering: {{ amount }}","ral_code":"Indtast ønsket RAL-farvekode","ral_placeholder":"F.eks. RAL 6005"},
+  "bynobel_finish": {"size":"Vælg størrelse","heading":"Vælg overfladebehandling","natural":"Naturtræ – umalet","painted":"Lakeret i valgfri RAL-farve","natural_hint":"Leveres umalet i massivt akacietræ som vist på hovedbilledet.","natural_hint_teak":"Leveres umalet i massivt teaktræ.","natural_hint_robinie":"Leveres umalet i massivt robinietræ.","surcharge":"Tillæg for lakering: {{ amount }}","ral_code":"Indtast ønsket RAL-farvekode","ral_placeholder":"F.eks. RAL 6005"},
   "shopify": {
     "checkout": {
       "general": {

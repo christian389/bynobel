@@ -9,7 +9,11 @@
     assign bynobel_vogelzang_ids = '9758873551187,9758873715027,9758873944403,9758874042707,9758874141011,9758874272083,15686254428499,15686254494035,15686259802451,15686259835219,15686259867987,15686259900755,15686259933523,15686259966291,15686259999059,15686260031827,9756871295315' | split: ','
     assign bynobel_product_id = product.id | append: ''
     assign bynobel_vogelzang_finish = false
-    if bynobel_vogelzang_ids contains bynobel_product_id
+    assign bynobel_espalier_finish = false
+    if bynobel_product_id == '9756888498515' and product.options.size == 1 and product.options.first == 'Størrelser'
+        assign bynobel_espalier_finish = true
+    endif
+    if bynobel_vogelzang_ids contains bynobel_product_id or bynobel_espalier_finish
         assign bynobel_vogelzang_finish = true
     endif
     assign current_variant = product.selected_or_first_available_variant
@@ -598,7 +602,8 @@ endif
                             endif
                         endif
                     -%}
-                    <{% if enable_options == false and block.settings.selection_type == 'dropdown' %}p{% else %}div{% endif %} class="f8pr-variant-selection no-zindex{% if is_color %} margin-x025{% endif %}" {{ block.shopify_attributes }}>
+                    {% if bynobel_espalier_finish %}{% render 'bynobel-espalier-options', product: product, current_variant: current_variant %}{% endif %}
+                    <{% if enable_options == false and block.settings.selection_type == 'dropdown' %}p{% else %}div{% endif %} {% if bynobel_espalier_finish %}hidden style="display:none!important"{% endif %} class="f8pr-variant-selection no-zindex{% if is_color %} margin-x025{% endif %}" {{ block.shopify_attributes }}>
                         {%- if one_variant -%}
                             <input name="id" id="id-{{ section.id }}" value="{{ current_variant.id }}" type="hidden" form="{{ form_id }}">
                         {%- endif -%}
@@ -964,7 +969,7 @@ endif
                         {% if block.settings.show_tax %}<span class="regular">{% if cart.taxes_included %}{{ 'product.including_tax' | t }}{% else %}{{ 'product.excluding_tax' | t }}{% endif %}</span>{% endif %}
                     </p>
                      {% endcapture %}
-                     {% if bynobel_vogelzang_finish %}<p class="bynobel-pilot-natural-hint">{% if bynobel_product_id == '9756871295315' %}{{ 'bynobel_finish.natural_hint_robinie' | t }}{% elsif product.handle contains '-teaktrae-' %}{{ 'bynobel_finish.natural_hint_teak' | t }}{% else %}{{ 'bynobel_finish.natural_hint' | t }}{% endif %}</p>{% endif %}{{ bynobel_price_markup }}
+                     {% if bynobel_vogelzang_finish and bynobel_espalier_finish == false %}<p class="bynobel-pilot-natural-hint">{% if bynobel_product_id == '9756871295315' %}{{ 'bynobel_finish.natural_hint_robinie' | t }}{% elsif product.handle contains '-teaktrae-' %}{{ 'bynobel_finish.natural_hint_teak' | t }}{% else %}{{ 'bynobel_finish.natural_hint' | t }}{% endif %}</p>{% endif %}{{ bynobel_price_markup }}
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'f8pr-product-form-installment' -%}
                         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
@@ -1049,6 +1054,10 @@ endif
                             endif
                           endfor
                         endif
+                        if bynobel_espalier_finish
+                          assign finish_option_index = 0
+                          assign finish_option_label = product.options.first
+                        endif
                         assign ral_variant_ids = ''
                         assign ral_ids_sep = ''
                         assign show_ral_picker = false
@@ -1062,6 +1071,12 @@ endif
                             when 2
                               assign current_finish_value = current_variant.option3 | strip | downcase
                           endcase
+                          if bynobel_espalier_finish
+                            assign current_finish_value = current_finish_value | split: " " | last
+                            if current_finish_value == "malet"
+                              assign current_finish_value = "ral"
+                            endif
+                          endif
                           if current_finish_value == 'ral'
                             assign show_ral_picker = true
                           endif
@@ -1075,6 +1090,12 @@ endif
                               when 2
                                 assign v_finish = variant.option3 | strip | downcase
                             endcase
+                            if bynobel_espalier_finish
+                              assign v_finish = v_finish | split: " " | last
+                              if v_finish == "malet"
+                                assign v_finish = "ral"
+                              endif
+                            endif
                             if v_finish == 'ral'
                               assign ral_variant_ids = ral_variant_ids | append: ral_ids_sep | append: variant.id
                               assign ral_ids_sep = ','
@@ -1095,7 +1116,15 @@ endif
                           {% render 'ral-color-picker', ral_scope: section.id, bynobel_pilot: bynobel_vogelzang_finish %}
                            {% if bynobel_vogelzang_finish %}
                              {% assign bynobel_standard_price = nil %}{% assign bynobel_ral_price = nil %}
-                             {% for v in product.variants %}{% if v.option1 == 'Standard' %}{% assign bynobel_standard_price = v.price %}{% elsif v.option1 == 'RAL' %}{% assign bynobel_ral_price = v.price %}{% endif %}{% endfor %}
+                             {% if bynobel_espalier_finish %}
+                               {% assign chosen_size = current_variant.option1 | split: " " | first %}
+                               {% for v in product.variants %}
+                                 {% assign size = v.option1 | split: " " | first %}{% assign finish = v.option1 | split: " " | last %}
+                                 {% if size == chosen_size %}{% if finish == "umalet" %}{% assign bynobel_standard_price = v.price %}{% elsif finish == "malet" %}{% assign bynobel_ral_price = v.price %}{% endif %}{% endif %}
+                               {% endfor %}
+                             {% else %}
+                               {% for v in product.variants %}{% if v.option1 == "Standard" %}{% assign bynobel_standard_price = v.price %}{% elsif v.option1 == "RAL" %}{% assign bynobel_ral_price = v.price %}{% endif %}{% endfor %}
+                             {% endif %}
                              {% if bynobel_standard_price and bynobel_ral_price %}{% assign bynobel_paint_surcharge = bynobel_ral_price | minus: bynobel_standard_price | money %}<p class="bynobel-pilot-surcharge">{{ 'bynobel_finish.surcharge' | t: amount: bynobel_paint_surcharge }}</p>{% endif %}
                            {% endif %}
                         </div>
