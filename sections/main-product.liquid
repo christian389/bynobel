@@ -1721,6 +1721,21 @@ endif
         #quickshop .quickshop-show-mobile { display: block !important; }
     }
 
+    {% if product.id == 10621429940563 %}
+    /* ByNobel: 60 L desktop gallery size trial */
+    @media screen and (min-width: 48em) {
+      #shopify-section-{{ section.id }} .thumbnail-grid-container .product-main-image img#main-product-image {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: min(62vh, 640px, max(280px, calc(100vh - 250px)));
+        object-fit: contain;
+        margin-inline: auto;
+      }
+    }
+    {% endif %}
+
     /* NEW THUMBNAIL GRID LAYOUT */
 .thumbnail-grid-layout {
   display: grid;
