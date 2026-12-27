@@ -51,6 +51,7 @@
   });
   document.addEventListener('change',function(e){
     if(root.dataset.steelMode==='custom' && e.target.name===radioName && e.target.checked){
+      document.querySelectorAll('.ral-radio').forEach(function(r){if(r.name===radioName && r!==e.target)r.checked=false;});
       input.required=false;
     }
   });
