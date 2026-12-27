@@ -6,7 +6,7 @@
     assign image_width_small = image_width | divided_by: 4
     assign image_height_small = image_height | divided_by: 4
 
-    assign bynobel_vogelzang_ids = '9758873551187,9758873715027,9758873944403,9758874042707,9758874141011,9758874272083,15686254428499,15686254494035,15686259802451,15686259835219,15686259867987,15686259900755,15686259933523,15686259966291,15686259999059,15686260031827,9756871295315' | split: ','
+    assign bynobel_vogelzang_ids = '9758873551187,9758873715027,9758873944403,9758874042707,9758874141011,9758874272083,15686254428499,15686254494035,15686259802451,15686259835219,15686259867987,15686259900755,15686259933523,15686259966291,15686259999059,15686260031827,9756871295315,9756870967635,9756871098707,9756871459155,9758985552211,9758986830163,9758987387219,9758987813203,9758988239187,9758988534099,9758988665171,9758989648211,9758989680979,9759000330579,9759002132819' | split: ','
     assign bynobel_product_id = product.id | append: ''
     assign bynobel_vogelzang_finish = false
     assign bynobel_espalier_finish = false
@@ -969,7 +969,7 @@ endif
                         {% if block.settings.show_tax %}<span class="regular">{% if cart.taxes_included %}{{ 'product.including_tax' | t }}{% else %}{{ 'product.excluding_tax' | t }}{% endif %}</span>{% endif %}
                     </p>
                      {% endcapture %}
-                     {% if bynobel_vogelzang_finish and bynobel_espalier_finish == false %}<p class="bynobel-pilot-natural-hint">{% if bynobel_product_id == '9756871295315' %}{{ 'bynobel_finish.natural_hint_robinie' | t }}{% elsif product.handle contains '-teaktrae-' %}{{ 'bynobel_finish.natural_hint_teak' | t }}{% else %}{{ 'bynobel_finish.natural_hint' | t }}{% endif %}</p>{% endif %}{{ bynobel_price_markup }}
+                     {% if bynobel_vogelzang_finish and bynobel_espalier_finish == false %}<p class="bynobel-pilot-natural-hint">{% if bynobel_product_id == '9756871295315' %}{{ 'bynobel_finish.natural_hint_robinie' | t }}{% elsif product.vendor == 'Le Jardin de Marc' %}{{ 'bynobel_finish.natural_hint_marc' | t }}{% elsif product.handle contains '-teaktrae-' %}{{ 'bynobel_finish.natural_hint_teak' | t }}{% else %}{{ 'bynobel_finish.natural_hint' | t }}{% endif %}</p>{% endif %}{{ bynobel_price_markup }}
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'f8pr-product-form-installment' -%}
                         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
