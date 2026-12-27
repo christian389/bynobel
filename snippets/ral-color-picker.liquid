@@ -32,13 +32,13 @@
 
     <div class="ral-trigger-container">
         <div class="custom-ral-field">
-            <label for="custom-ral-{{ ral_scope_safe }}">Indtast RAL-kode</label>
+            <label for="custom-ral-{{ ral_scope_safe }}">{% if bynobel_pilot == 9758874272083 %}{{ 'bynobel_finish.ral_code' | t }}{% else %}Indtast RAL-kode{% endif %}</label>
             <input
             type="text"
             id="custom-ral-{{ ral_scope_safe }}"
             name="properties[Custom RAL]"
             class="custom-ral-input"
-            placeholder="RAL-kode"
+            placeholder="{% if bynobel_pilot == 9758874272083 %}{{ 'bynobel_finish.ral_placeholder' | t | escape }}{% else %}RAL-kode{% endif %}"
             autocomplete="off">
         </div>
         <a href="#" class="ral-open-modal" data-ral-modal-target="{{ ral_scope_safe }}">
