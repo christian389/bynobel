@@ -6,6 +6,12 @@
     assign image_width_small = image_width | divided_by: 4
     assign image_height_small = image_height | divided_by: 4
 
+    assign bynobel_vogelzang_ids = '9758873551187,9758873715027,9758873944403,9758874042707,9758874141011,9758874272083' | split: ','
+    assign bynobel_product_id = product.id | append: ''
+    assign bynobel_vogelzang_finish = false
+    if bynobel_vogelzang_ids contains bynobel_product_id
+        assign bynobel_vogelzang_finish = true
+    endif
     assign current_variant = product.selected_or_first_available_variant
     assign featured_media_position = current_variant.featured_media.position
     unless featured_media_position
@@ -773,7 +779,7 @@ endif
                                         </p>
                                     {% else %}
                                         {% assign bynobel_pilot_finish = false %}
-                                        {% if product.id == 9758874272083 and option.name == 'Finish' %}{% assign bynobel_pilot_finish = true %}{% endif %}
+                                        {% if bynobel_vogelzang_finish and option.name == 'Finish' %}{% assign bynobel_pilot_finish = true %}{% endif %}
                                         {% if block.settings.show_variant_label %}
                                             <label for="option-{{ section.id }}-{{ forloop.index0 }}-0">{% if bynobel_pilot_finish %}{{ 'bynobel_finish.heading' | t }}{% elsif option.name == 'Title' %}{{ 'product.form.choose_option' | t }}{% else %}{{ option.name }}{% endif %}{% if is_color %} <span class="data-change-to-option-{{ section.id }}-{{ forloop.index0 }}">{{ option.selected_value }}</span>{% endif %}</label>
                                         {% endif %}
@@ -937,7 +943,7 @@ endif
                     </div>
                 {%- when 'price' -%}
                      {% capture bynobel_price_markup %}
-                    <p class="s1pr f8pr-price{% if product.id == 9758874272083 %} bynobel-pilot-price{% endif %}" style="--main_fz: {{ block.settings.font_size_price }}px; --main_fz_small: {{ block.settings.font_size_price }}px; font-size: {{ block.settings.font_size_price }}px;" {{ block.shopify_attributes }}>
+                    <p class="s1pr f8pr-price{% if bynobel_vogelzang_finish %} bynobel-pilot-price{% endif %}" style="--main_fz: {{ block.settings.font_size_price }}px; --main_fz_small: {{ block.settings.font_size_price }}px; font-size: {{ block.settings.font_size_price }}px;" {{ block.shopify_attributes }}>
                         <span class="{% if block.settings.sale_label and current_variant.compare_at_price > current_variant.price %}s1bx overlay-error {% endif %}">{{ current_variant.price | money }}</span>
                         {%- if current_variant.compare_at_price > current_variant.price -%}
                             <span class="old">{{ current_variant.compare_at_price | money }}</span>
@@ -958,7 +964,7 @@ endif
                         {% if block.settings.show_tax %}<span class="regular">{% if cart.taxes_included %}{{ 'product.including_tax' | t }}{% else %}{{ 'product.excluding_tax' | t }}{% endif %}</span>{% endif %}
                     </p>
                      {% endcapture %}
-                     {% if product.id == 9758874272083 %}<p class="bynobel-pilot-natural-hint">{{ 'bynobel_finish.natural_hint' | t }}</p>{% endif %}{{ bynobel_price_markup }}
+                     {% if bynobel_vogelzang_finish %}<p class="bynobel-pilot-natural-hint">{{ 'bynobel_finish.natural_hint' | t }}</p>{% endif %}{{ bynobel_price_markup }}
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'f8pr-product-form-installment' -%}
                         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
@@ -1011,7 +1017,7 @@ endif
                             </div>
                         {%- endif -%}
                          {% endcapture %}
-                         {% unless product.id == 9758874272083 %}{{ bynobel_buy_markup }}{% endunless %}
+                         {% unless bynobel_vogelzang_finish %}{{ bynobel_buy_markup }}{% endunless %}
                       {%- liquid
                         assign finish_option_index = -1
                         assign finish_option_label = ''
@@ -1078,7 +1084,7 @@ endif
                       -%}
                       {%- if finish_option_index >= 0 -%}
                         <div
-                          class="ral-picker-wrap{% if product.id == 9758874272083 %} bynobel-pilot-ral-fields{% endif %}{% unless show_ral_picker %} ral-picker-wrap--hidden{% endunless %}"
+                          class="ral-picker-wrap{% if bynobel_vogelzang_finish %} bynobel-pilot-ral-fields{% endif %}{% unless show_ral_picker %} ral-picker-wrap--hidden{% endunless %}"
                           data-finish-option-label="{{ finish_option_label | escape }}"
                           data-finish-option-index="{{ finish_option_index }}"
                           data-section-template="{{ section.id }}"
@@ -1086,8 +1092,8 @@ endif
                           data-ral-trigger="ral"
                           data-ral-variant-ids="{{ ral_variant_ids }}"
                         >
-                          {% render 'ral-color-picker', ral_scope: section.id, bynobel_pilot: product.id %}
-                           {% if product.id == 9758874272083 %}
+                          {% render 'ral-color-picker', ral_scope: section.id, bynobel_pilot: bynobel_vogelzang_finish %}
+                           {% if bynobel_vogelzang_finish %}
                              {% assign bynobel_standard_price = nil %}{% assign bynobel_ral_price = nil %}
                              {% for v in product.variants %}{% if v.option1 == 'Standard' %}{% assign bynobel_standard_price = v.price %}{% elsif v.option1 == 'RAL' %}{% assign bynobel_ral_price = v.price %}{% endif %}{% endfor %}
                              {% if bynobel_standard_price and bynobel_ral_price %}{% assign bynobel_paint_surcharge = bynobel_ral_price | minus: bynobel_standard_price | money %}<p class="bynobel-pilot-surcharge">{{ 'bynobel_finish.surcharge' | t: amount: bynobel_paint_surcharge }}</p>{% endif %}
@@ -1138,7 +1144,7 @@ endif
                           })();
                         </script>
                       {%- endif -%}
-                     {% if product.id == 9758874272083 %}{{ bynobel_buy_markup }}{% endif %}
+                     {% if bynobel_vogelzang_finish %}{{ bynobel_buy_markup }}{% endif %}
                     {%- endform -%}
                 {%- when 'usp' -%}
                     <ul class="l4us quickshop-hide-mobile" {{ block.shopify_attributes }}>
@@ -1712,7 +1718,7 @@ endif
 </article>
 
 <style>
-    {% if product.id == 9758874272083 %}
+    {% if bynobel_vogelzang_finish %}
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot { display:flex!important; flex-direction:column; gap:4px; padding:0!important; margin:4px 0 16px!important; list-style:none; }
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot > li { display:block!important; width:100%; margin:0!important; padding:0!important; }
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot > li > label { display:flex!important; justify-content:flex-start!important; align-items:center!important; gap:12px; border:0!important; background:transparent!important; color:inherit!important; padding:9px 0!important; margin:0!important; min-height:44px; min-width:0!important; width:100%; text-align:left; font-size:16px; font-weight:400; line-height:1.35; box-shadow:none!important; }
