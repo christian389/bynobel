@@ -76,7 +76,8 @@
         "image_swatches_size": "xs",
         "image_swatches_fill_images": true,
         "image_swatches_show_in_circle": true
-      }
+      },
+      "disabled": true
     },
     "650e297b-0ed0-4910-ba6b-8988aee2591c": {
       "type": "section-spacer",
