@@ -738,7 +738,7 @@ endif
                                         <p class="no-js-hidden">
                                             {% if block.settings.show_variant_label %}
                                                 <label for="option-{{ section.id }}-{{ forloop.index0 }}">
-                                                    {% if option.name == 'Title' %}{{ 'product.form.choose_option' | t }}{% else %}{{ option.name }}{% endif %}
+                                                    {% if option.name == 'Title' %}{{ 'product.form.choose_option' | t }}{% else %}{% if request.locale.iso_code == "da" %}{% assign bynobel_option_key = option.name | strip | downcase %}{% case bynobel_option_key %}{% when "gift card amount" %}Gavekortets beløb{% when "color", "colour" %}Farve{% when "size" %}Størrelse{% when "material" %}Materiale{% when "finish" %}Overfladebehandling{% else %}{{ option.name | escape }}{% endcase %}{% else %}{{ option.name | escape }}{% endif %}{% endif %}
                                                 </label>
                                             {% endif %}
                                             <select id="option-{{ section.id }}-{{ forloop.index0 }}"
@@ -791,7 +791,7 @@ endif
                                         {% assign bynobel_pilot_finish = false %}
                                         {% if bynobel_vogelzang_finish and option.name == 'Finish' %}{% assign bynobel_pilot_finish = true %}{% endif %}
                                         {% if block.settings.show_variant_label %}
-                                            <label for="option-{{ section.id }}-{{ forloop.index0 }}-0">{% if bynobel_pilot_finish %}{{ 'bynobel_finish.heading' | t }}{% elsif option.name == 'Title' %}{{ 'product.form.choose_option' | t }}{% else %}{{ option.name }}{% endif %}{% if is_color %} <span class="data-change-to-option-{{ section.id }}-{{ forloop.index0 }}">{{ option.selected_value }}</span>{% endif %}</label>
+                                            <label for="option-{{ section.id }}-{{ forloop.index0 }}-0">{% if bynobel_pilot_finish %}{{ 'bynobel_finish.heading' | t }}{% elsif option.name == 'Title' %}{{ 'product.form.choose_option' | t }}{% else %}{% if request.locale.iso_code == "da" %}{% assign bynobel_option_key = option.name | strip | downcase %}{% case bynobel_option_key %}{% when "gift card amount" %}Gavekortets beløb{% when "color", "colour" %}Farve{% when "size" %}Størrelse{% when "material" %}Materiale{% when "finish" %}Overfladebehandling{% else %}{{ option.name | escape }}{% endcase %}{% else %}{{ option.name | escape }}{% endif %}{% endif %}{% if is_color %} <span class="data-change-to-option-{{ section.id }}-{{ forloop.index0 }}">{{ option.selected_value }}</span>{% endif %}</label>
                                         {% endif %}
                                         <ul id="f8pr-ul-check-{{ forloop.index | plus: 1 }}" class="check {% if show_images == false and is_color %}color{% else %}box{% endif %}{% if bynobel_pilot_finish %} bynobel-ral-pilot{% endif %} no-js-hidden">
                                             {%- for value in option.values -%}
@@ -1753,6 +1753,12 @@ endif
 </article>
 
 <style>
+    /* ByNobel: natural mobile title breaks and visible variant choices. */
+    @media only screen and (max-width: 47.5em) {
+        #root #main-product-content h1 { -webkit-hyphens: none !important; hyphens: none !important; word-break: normal; overflow-wrap: break-word; }
+        #root #main-product-content .f8pr-variant-selection ul.check:not(.bynobel-ral-pilot) { flex-wrap: wrap !important; overflow: visible !important; max-width: 100%; }
+        #root #main-product-content .f8pr-variant-selection ul.check:not(.bynobel-ral-pilot) > li { max-width: 100%; }
+    }
     {% if bynobel_vogelzang_finish or bynobel_steel_finish %}
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot { display:flex!important; flex-direction:column; gap:4px; padding:0!important; margin:4px 0 16px!important; list-style:none; }
     #shopify-section-{{ section.id }} ul.bynobel-ral-pilot > li { display:block!important; width:100%; margin:0!important; padding:0!important; }
