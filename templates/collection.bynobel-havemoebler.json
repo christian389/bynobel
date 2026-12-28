@@ -94,33 +94,7 @@
           "borde",
           "loungemoebler",
           "liggestole",
-          "baenk"
-        ],
-        "custom_image_ratio": 100,
-        "fill_images": false,
-        "layout": "grid",
-        "number_of_items": 5,
-        "show_below": true,
-        "show_arrow": false,
-        "image_overlay_opacity": 0,
-        "background_overlay_opacity": 0,
-        "text_alignment": "start",
-        "title": "",
-        "title_size": "h2",
-        "link_text": "",
-        "link_url": "",
-        "show_collection_titles": true,
-        "collection_title_size": "h5",
-        "collection_title_position": "center",
-        "mobile_layout": "grid",
-        "spacing_desktop": 20,
-        "spacing_mobile": 20
-      }
-    },
-    "bynobel_category_row_two": {
-      "type": "bynobel-category-overview",
-      "settings": {
-        "collections": [
+          "baenk",
           "gyngestole",
           "opbevaring",
           "haengekoeje",
@@ -152,7 +126,6 @@
   "order": [
     "breadcrumbs",
     "bynobel_french_categories",
-    "bynobel_category_row_two",
     "main-collection",
     "650e297b-0ed0-4910-ba6b-8988aee2591c"
   ]
