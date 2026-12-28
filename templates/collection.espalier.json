@@ -106,7 +106,7 @@
         "image_overlay_opacity": 0,
         "background_overlay_opacity": 0,
         "text_alignment": "start",
-        "title": "Vælg type",
+        "title": "",
         "title_size": "h2",
         "link_text": "",
         "link_url": "",
