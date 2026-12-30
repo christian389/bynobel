@@ -101,6 +101,7 @@
     assign fixed_text_alignment_left = true
   endif
 -%}
+{% if product.tags contains 'bynobel-coming-soon' %}{% assign quickshop = false %}{% assign show_stock = false %}{% endif %}
 {%- if quickshop -%}
   {%- liquid
     assign product_form_class = 'f8pr form-card'
@@ -384,6 +385,9 @@ style="font-size:{{ settings.product_text_size }};--price_fz:{{ settings.product
         {%- if product.metafields.reviews.rating_count -%}{{ product.metafields.reviews.rating_count }}{%- endif -%}
       </p>
     {%- endif -%}
+{% if product.tags contains 'bynobel-coming-soon' %}
+<p class="s1pr bynobel-coming-soon">{{ 'bynobel_coming_soon.label' | t }}</p>
+{% else %}
     {%- if show_price -%}
       <p class="s1pr">
         {%- if product.price_varies and settings.show_price_varies and layout != 'list-compact' -%}
@@ -418,6 +422,7 @@ style="font-size:{{ settings.product_text_size }};--price_fz:{{ settings.product
         </span>
       </p>
     {%- endif -%}
+{% endif %}
     {%- if show_stock -%}
       {%- render 'product-deliverytime',
         product: product,

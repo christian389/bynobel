@@ -8,6 +8,7 @@
  * ------------------------------------------------------------
  */
 {
+  "bynobel_coming_soon": { "label": "Demnächst verfügbar" },
   "404": {
     "404": "404",
     "title": "Nicht gefunden",

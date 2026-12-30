@@ -114,6 +114,7 @@
 </header>
 {%- endcapture -%}
 
+{% assign bynobel_coming_soon = false %}{% if product.tags contains 'bynobel-coming-soon' %}{% assign bynobel_coming_soon = true %}{% endif %}
 <article class="m6pr sticky-cols margin-content m6pr-{{ section.id }}{% if section.settings.width == 'wide' %} fullwidth{% endif %}{% if section.settings.images_layout_mobile == 'full_width' %} m6pr-mobile-wide{% endif %}{% if title_block.settings.layout_mobile == 'title-bottom' and section.settings.images_layout_mobile == 'full_width' %} product-space{% endif %}" data-template="{{ section.id }}" style="--img_padding:{{ section.settings.images_padding }}%;--img_vertical_position:{{ section.settings.images_vertical_position }}%;"
          data-template="{{ section.id }}" data-form-id="{{ form_id }}" data-product-url="{{ product.url }}">
     {%- if title_block.settings.layout_mobile == 'title-top' -%}
@@ -562,6 +563,9 @@ endif
                         </aside>
                     {%- endif -%}
                 {%- when 'variant_selection' -%}
+{% if bynobel_coming_soon %}
+{% unless product.has_only_default_variant %}<div {{ block.shopify_attributes }}>{% for option in product.options_with_values %}<p><strong>{{ option.name | escape }}:</strong> {% for value in option.values %}{{ value | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endfor %}</div>{% endunless %}
+{% else %}
                     {%- liquid
                         assign color_triggers = settings.color_swatch_name | newline_to_br | strip_newlines | replace: '<br />', '|' | split: '|'
                         assign button_options = block.settings.button_options | newline_to_br | strip_newlines | replace: '<br />', '|' | split: '|'
@@ -918,7 +922,9 @@ endif
                             {%- endfor -%}
                         {% endif %}
                     </{% if enable_options == false and block.settings.selection_type == 'dropdown' %}p{% else %}div{% endif %}>
+{% endif %}
                 {%- when 'inventory' -%}
+{% unless bynobel_coming_soon %}
                     <div class="f8pr-stock margin-content">
                         {%- render 'product-deliverytime',
                             product: product,
@@ -929,6 +935,7 @@ endif
                             shopify_attributes: block.shopify_attributes
                         -%}
                     </div>
+{% endunless %}
                 {%- when 'codes' -%}
                     <div class="f8pr-codes quickshop-hide-mobile">
                         {%- liquid
@@ -952,6 +959,9 @@ endif
                         {%- endif -%}
                     </div>
                 {%- when 'price' -%}
+{% if bynobel_coming_soon %}
+<p class="s1pr bynobel-coming-soon" {{ block.shopify_attributes }}>{{ 'bynobel_coming_soon.label' | t }}</p>
+{% else %}
                      {% capture bynobel_price_markup %}
                     <p class="s1pr f8pr-price{% if bynobel_vogelzang_finish or bynobel_steel_finish %} bynobel-pilot-price{% endif %}" style="--main_fz: {{ block.settings.font_size_price }}px; --main_fz_small: {{ block.settings.font_size_price }}px; font-size: {{ block.settings.font_size_price }}px;" {{ block.shopify_attributes }}>
                         <span class="{% if block.settings.sale_label and current_variant.compare_at_price > current_variant.price %}s1bx overlay-error {% endif %}">{{ current_variant.price | money }}</span>
@@ -980,7 +990,9 @@ endif
                         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                         <div class="shopify-installments-container">{{ form | payment_terms }}</div>
                     {%- endform -%}
+{% endif %}
                 {%- when 'buy_button' -%}
+{% unless bynobel_coming_soon %}
                     {%- liquid
                         assign gift_card_recipient_feature_active = false
                         if block.settings.show_gift_card_recipient and product.gift_card?
@@ -1181,6 +1193,7 @@ endif
                       {%- endif -%}
                      {% if bynobel_vogelzang_finish %}{{ bynobel_buy_markup }}{% endif %}
                     {%- endform -%}
+{% endunless %}
                 {%- when 'usp' -%}
                     <ul class="l4us quickshop-hide-mobile" {{ block.shopify_attributes }}>
                         {%- if block.settings.usp != empty -%}<li><span>{{ block.settings.usp | remove: '<p>' | remove: '</p>' }}</span></li>{%- endif -%}

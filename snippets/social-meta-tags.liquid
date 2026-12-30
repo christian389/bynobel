@@ -47,11 +47,13 @@
 <meta property="og:site_name" content="{{ shop.name }}">
 <meta property="og:url" content="{{ og_url }}">
 {% if request.page_type == 'product' %}
+  {% unless product.tags contains 'bynobel-coming-soon' %}
   {% assign current_variant = product.selected_or_first_available_variant %}
   <meta property="product:price:amount" content="{{ current_variant.price | divided_by: 100.00 }}">
   <meta property="og:price:amount" content="{{ current_variant.price | divided_by: 100.00 }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
   <meta property="og:availability" content="{% if product.available %}instock{% else %}out of stock{% endif %}" />
+  {% endunless %}
 {% endif %}
 {% if og_image_tag %}{{ og_image_tag }}{% endif %}
 {% if og_image_secure_url_tag %}{{ og_image_secure_url_tag }}{% endif %}
@@ -91,7 +93,7 @@
       ,"sku": {{ current_variant.sku | json }}
     {%- endif -%}
 
-    {%- unless product.tags contains 'pris-paa-forespoergsel' -%}
+    {%- unless product.tags contains 'pris-paa-forespoergsel' or product.tags contains 'bynobel-coming-soon' -%}
       ,"offers": {
         "@type": "Offer",
         "price": {{ current_variant.price | divided_by: 100.0 | json }},
