@@ -110,7 +110,7 @@
     "layout_productcard": "quickshop",
     "quickshop_behavior": "static",
     "cart_icon_no_text": true,
-    "image_behaviour": "second_image",
+    "image_behaviour": "static",
     "productcards_text_alignment": "left",
     "product_title_size": "14px",
     "productcard_title_weight": "400",

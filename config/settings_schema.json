@@ -1695,6 +1695,10 @@
         "label": "t:settings_schema.product_cards.settings.image_behaviour.label",
         "options": [
           {
+            "value": "static",
+            "label": "Kun hovedbillede"
+          },
+          {
             "value": "second_image",
             "label": "t:settings_schema.product_cards.settings.image_behaviour.options__1.label"
           },
