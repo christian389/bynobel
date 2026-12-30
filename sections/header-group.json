@@ -89,7 +89,7 @@
         "darkmode_toggle": true,
         "menu": "main-menu",
         "menubar_height": "45px",
-        "menu_layout": "dropdown",
+        "menu_layout": "direct",
         "show_dropdown_images": false,
         "show_dropdown_images_autofill": false,
         "show_dropdown_images_rounded": false,

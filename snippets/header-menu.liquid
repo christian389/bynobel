@@ -33,7 +33,17 @@
             endif
         endfor
     -%}
-    {%- if layout == 'dropdown' and promo_collection == false and promo_banner == false -%}
+    {%- if layout == 'direct' -%}
+        <li class="{% if link.active %}active{% endif %}{% if menubar_caps %} text-uppercase{% endif %}">
+            <a accesskey="{{ forloop.index }}" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>
+                {%- if link_title_downcase == sale_highlight_item and sale_highlight -%}
+                    <span class="s1bx overlay-sale">{{ link.title }}</span>
+                {%- else -%}
+                    {{ link.title }}
+                {%- endif -%}
+            </a>
+        </li>
+    {%- elsif layout == 'dropdown' and promo_collection == false and promo_banner == false -%}
         <li class="{% if link.links != blank %}sub sub-static{% unless main_menu_items_clickable %} inactive{% endunless %}{% endif %}{% if link.active %} active{% endif %}{% if menubar_caps %} text-uppercase{% endif %}{% if link.url == '#' and link.links != blank %} inactive{% endif %}" {% if link.active %}aria-current="page"{% endif %}>
             <a accesskey="{{ forloop.index }}" {% if main_menu_items_clickable or link.links.size == 0 %}href="{{ link.url }}"{% endif %}>
                 {%- if link.object[image] and show_dropdown_images -%}
